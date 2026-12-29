@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejak Cahaya Islam — Game Edukasi SKI SD/MI</title>
+  <meta name="description" content="Game interaktif Sejarah Kebudayaan Islam (SKI) untuk siswa SD/MI: Garis Waktu Sejarah, Pasangkan Tokoh, Kuis Cerdas, dan Peta Interaktif.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btnHome" type="button" title="Kembali ke Beranda">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <circle cx="20" cy="20" r="18" fill="#0f6b56"/>
+            <path d="M23.5 10.5a10 10 0 1 0 6.8 17.2A8 8 0 1 1 23.5 10.5Z" fill="#f4c453"/>
+            <polygon points="27,12 28.2,14.8 31.2,15 28.9,17 29.6,20 27,18.4 24.4,20 25.1,17 22.8,15 25.8,14.8" fill="#fff6d6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Jejak Cahaya</strong>
+          <small>Game SKI SD/MI</small>
+        </span>
+      </button>
+
+      <div class="topbar-stats">
+        <div class="stat-pill" title="Nama Pemain">
+          <button class="name-btn" id="btnEditName" type="button">
+            <span aria-hidden="true">👤</span>
+            <span id="playerNameLabel">Santri Cilik</span>
+          </button>
+        </div>
+        <div class="stat-pill xp-pill" title="Total XP">
+          <span aria-hidden="true">⭐</span>
+          <span id="xpLabel">0 XP</span>
+        </div>
+        <div class="stat-pill level-pill" id="levelPill" title="Tingkat">
+          <span id="levelLabel">Lv. 1</span>
+        </div>
+        <button class="icon-btn" id="btnSound" type="button" aria-label="Suara Aktif" title="Nyalakan/Matikan Suara">🔊</button>
+        <button class="icon-btn" id="btnCert" type="button" aria-label="Rapor & Sertifikat" title="Lihat Rapor & Sertifikat">🏅</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome" class="view active" aria-label="Beranda">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-badge">📚 Kurikulum Merdeka · SD/MI Kelas 3–6</span>
+          <h1>Jelajahi Sejarah Kebudayaan Islam dengan Seru!</h1>
+          <p>Belajar kisah Nabi Muhammad SAW, Khulafaur Rasyidin, dan dakwah Wali Songo lewat permainan interaktif, teka-teki waktu, kartu pasangan, dan peta petualangan.</p>
+          <div class="hero-progress">
+            <div class="progress-meta">
+              <span id="rankTitle">Santri Pemula</span>
+              <span id="xpNextText">0 / 100 XP ke level berikutnya</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpProgressBar">
+              <div class="progress-fill" id="xpProgressFill"></div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="quiz" type="button">🚀 Mulai Kuis Sekarang</button>
+            <button class="btn btn-secondary" data-go="map" type="button">🗺️ Buka Peta Sejarah</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" width="100%" height="100%">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#173459"/>
+                <stop offset="65%" stop-color="#226068"/>
+                <stop offset="100%" stop-color="#e9b96e"/>
+              </linearGradient>
+              <linearGradient id="domeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1f9d7e"/>
+                <stop offset="100%" stop-color="#0e5b48"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="360" height="280" rx="28" fill="url(#skyGrad)"/>
+            <!-- Stars -->
+            <circle cx="55" cy="48" r="2.2" fill="#fff3c4"/>
+            <circle cx="118" cy="34" r="1.8" fill="#fff3c4"/>
+            <circle cx="235" cy="42" r="2.4" fill="#fff3c4"/>
+            <circle cx="308" cy="66" r="2" fill="#fff3c4"/>
+            <circle cx="192" cy="76" r="1.6" fill="#fff3c4"/>
+            <circle cx="72" cy="108" r="1.5" fill="#fff3c4"/>
+            <!-- Crescent moon -->
+            <path d="M278 36a26 26 0 1 0 22 40 21 21 0 1 1-22-40Z" fill="#f7cb5e"/>
+            <!-- Desert hills -->
+            <path d="M0 228 Q90 190 185 224 T360 216 L360 280 L0 280 Z" fill="#d69c47"/>
+            <path d="M0 245 Q120 218 240 246 T360 238 L360 280 L0 280 Z" fill="#b77d32"/>
+            <!-- Mosque silhouette -->
+            <g transform="translate(56, 86)">
+              <!-- Minarets -->
+              <rect x="14" y="38" width="18" height="106" rx="4" fill="#f9efd7"/>
+              <path d="M12 38 L23 12 L34 38 Z" fill="#17856b"/>
+              <circle cx="23" cy="10" r="3" fill="#f4c453"/>
+              <rect x="216" y="38" width="18" height="106" rx="4" fill="#f9efd7"/>
+              <path d="M214 38 L225 12 L236 38 Z" fill="#17856b"/>
+              <circle cx="225" cy="10" r="3" fill="#f4c453"/>
+              <!-- Side domes -->
+              <path d="M48 106 Q70 68 92 106 Z" fill="url(#domeGrad)"/>
+              <path d="M156 106 Q178 68 200 106 Z" fill="url(#domeGrad)"/>
+              <!-- Main dome -->
+              <path d="M78 102 Q124 22 170 102 Z" fill="url(#domeGrad)"/>
+              <rect x="122" y="42" width="4" height="16" fill="#f4c453"/>
+              <circle cx="124" cy="40" r="4.5" fill="#f4c453"/>
+              <!-- Building body -->
+              <rect x="38" y="102" width="172" height="46" rx="4" fill="#fff7e6"/>
+              <!-- Door & windows -->
+              <path d="M108 148 V124 Q124 108 140 124 V148 Z" fill="#173459"/>
+              <path d="M62 140 V124 Q70 116 78 124 V140 Z" fill="#226068"/>
+              <path d="M170 140 V124 Q178 116 186 124 V140 Z" fill="#226068"/>
+              <rect x="32" y="144" width="184" height="8" rx="4" fill="#e5caa0"/>
+            </g>
+            <!-- Lantern left & right -->
+            <g class="float-slow" transform="translate(36, 78)">
+              <line x1="8" y1="-22" x2="8" y2="0" stroke="#f7cb5e" stroke-width="2"/>
+              <rect x="0" y="0" width="16" height="22" rx="6" fill="#f7cb5e"/>
+              <rect x="4" y="4" width="8" height="14" rx="4" fill="#fff7d6"/>
+            </g>
+            <g class="float-delay" transform="translate(314, 96)">
+              <line x1="8" y1="-22" x2="8" y2="0" stroke="#f7cb5e" stroke-width="2"/>
+              <rect x="0" y="0" width="16" height="22" rx="6" fill="#f7cb5e"/>
+              <rect x="4" y="4" width="8" height="14" rx="4" fill="#fff7d6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="section-title">Pilih Mode Permainan</h2>
+      <div class="mode-grid">
+        <button class="mode-card mode-emerald" data-go="timeline" type="button">
+          <div class="mode-icon">⏳</div>
+          <h3>Garis Waktu Sejarah</h3>
+          <p>Urutkan peristiwa penting dari Tahun Gajah, hijrah ke Madinah, hingga dakwah Wali Songo.</p>
+          <div class="mode-meta">
+            <span>3 Babak</span>
+            <span id="metaTimeline">Belum selesai</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-gold" data-go="match" type="button">
+          <div class="mode-icon">🃏</div>
+          <h3>Pasangkan Tokoh</h3>
+          <p>Cocokkan nama Khulafaur Rasyidin, Wali Songo, dan tempat bersejarah dengan ciri khasnya.</p>
+          <div class="mode-meta">
+            <span>3 Set</span>
+            <span id="metaMatch">Belum selesai</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-blue" data-go="quiz" type="button">
+          <div class="mode-icon">🧠</div>
+          <h3>Kuis Cerdas SKI</h3>
+          <p>Jawab 10 soal seru dengan bantuan 50:50, petunjuk, kombo bintang, dan pembahasan instan.</p>
+          <div class="mode-meta">
+            <span>20 Bank Soal</span>
+            <span id="metaQuiz">Skor terbaik: -</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-coral" data-go="map" type="button">
+          <div class="mode-icon">🗺️</div>
+          <h3>Peta Petualangan</h3>
+          <p>Klik titik lokasi pada peta hijrah Nabi dan peta dakwah Wali Songo untuk membaca kisah singkat.</p>
+          <div class="mode-meta">
+            <span>2 Peta</span>
+            <span id="metaMap">0/10 lokasi</span>
+          </div>
+        </button>
+      </div>
+
+      <section class="badge-shelf" aria-label="Lencana Pencapaian">
+        <div class="shelf-head">
+          <h2>Lencana Pencapaianmu</h2>
+          <span id="badgeCount">0 / 6 terbuka</span>
+        </div>
+        <div class="badge-grid" id="homeBadgeGrid"></div>
+      </section>
+    </section>
+
+    <!-- TIMELINE VIEW -->
+    <section id="viewTimeline" class="view" aria-label="Garis Waktu Sejarah">
+      <div class="view-header">
+        <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
+        <div>
+          <h2>⏳ Garis Waktu Sejarah</h2>
+          <p>Seret atau klik kartu peristiwa untuk menyusunnya dari yang paling awal hingga paling akhir.</p>
+        </div>
+      </div>
+
+      <div class="tab-row" id="timelineTabs"></div>
+
+      <div class="panel timeline-panel">
+        <div class="panel-toolbar">
+          <span class="toolbar-info" id="timelineHintText">Pilih kartu di bawah lalu tempatkan ke urutan 1–5.</span>
+          <div class="toolbar-btns">
+            <button class="btn btn-small btn-secondary" id="btnTimelineHint" type="button">💡 Petunjuk</button>
+            <button class="btn btn-small btn-ghost" id="btnTimelineReset" type="button">↻ Acak Ulang</button>
+          </div>
+        </div>
+
+        <div class="timeline-slots" id="timelineSlots" aria-label="Slot Urutan"></div>
+
+        <h3 class="sub-heading">Kartu Peristiwa (Klik untuk memilih/memasang)</h3>
+        <div class="timeline-pool" id="timelinePool" aria-label="Daftar Kartu Peristiwa"></div>
+
+        <div class="action-bar">
+          <button class="btn btn-primary" id="btnTimelineCheck" type="button">✅ Periksa Urutan</button>
+        </div>
+
+        <div class="result-banner hidden" id="timelineResult"></div>
+      </div>
+    </section>
+
+    <!-- MATCH VIEW -->
+    <section id="viewMatch" class="view" aria-label="Pasangkan Tokoh">
+      <div class="view-header">
+        <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
+        <div>
+          <h2>🃏 Pasangkan Tokoh & Tempat</h2>
+          <p>Klik satu kartu di kiri lalu klik pasangannya yang cocok di kanan!</p>
+        </div>
+      </div>
+
+      <div class="tab-row" id="matchTabs"></div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="stat-chips">
+            <span class="chip">🎯 Cocok: <strong id="matchPairsDone">0/6</strong></span>
+            <span class="chip">👣 Percobaan: <strong id="matchMoves">0</strong></span>
+            <span class="chip">⏱️ Waktu: <strong id="matchTimer">0 dtk</strong></span>
+          </div>
+          <button class="btn btn-small btn-ghost" id="btnMatchReset" type="button">↻ Main Lagi</button>
+        </div>
+
+        <div class="match-columns">
+          <div>
+            <h3 class="col-title">Tokoh / Tempat</h3>
+            <div class="match-list" id="matchLeft"></div>
+          </div>
+          <div>
+            <h3 class="col-title">Ciri Khas / Peran Penting</h3>
+            <div class="match-list" id="matchRight"></div>
+          </div>
+        </div>
+
+        <div class="fact-box hidden" id="matchFactBox"></div>
+        <div class="result-banner hidden" id="matchResult"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="viewQuiz" class="view" aria-label="Kuis Cerdas SKI">
+      <div class="view-header">
+        <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
+        <div>
+          <h2>🧠 Kuis Cerdas SKI</h2>
+          <p>Pilih topik dan mode bermain, lalu kumpulkan skor terbaik serta kombo bintang!</p>
+        </div>
+      </div>
+
+      <!-- Quiz Setup -->
+      <div class="panel quiz-setup" id="quizSetup">
+        <div class="setup-group">
+          <label class="setup-label">Pilih Topik Soal:</label>
+          <div class="pill-group" id="quizTopicGroup">
+            <button class="pill-choice selected" data-topic="semua" type="button">🌟 Semua Topik</button>
+            <button class="pill-choice" data-topic="nabi" type="button">🕌 Kisah Nabi Muhammad</button>
+            <button class="pill-choice" data-topic="khalifah" type="button">👑 Khulafaur Rasyidin</button>
+            <button class="pill-choice" data-topic="wali" type="button">🇮🇩 Wali Songo</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <label class="setup-label">Pengaturan Waktu:</label>
+          <div class="pill-group" id="quizTimerGroup">
+            <button class="pill-choice selected" data-mode="timed" type="button">⏱️ Berwaktu (25 detik)</button>
+            <button class="pill-choice" data-mode="relaxed" type="button">🌿 Santai (Tanpa waktu)</button>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary btn-lg" id="btnQuizStart" type="button">Mulai Kuis (10 Soal)</button>
+        </div>
+      </div>
+
+      <!-- Quiz Playing -->
+      <div class="panel hidden" id="quizPlay">
+        <div class="quiz-top">
+          <div class="quiz-progress-wrap">
+            <span id="quizCounter">Soal 1 / 10</span>
+            <div class="progress-bar mini">
+              <div class="progress-fill" id="quizProgressFill"></div>
+            </div>
+          </div>
+          <div class="stat-chips">
+            <span class="chip">⭐ Skor: <strong id="quizScore">0</strong></span>
+            <span class="chip">🔥 Kombo: <strong id="quizStreak">0</strong></span>
+            <span class="chip" id="quizTimerChip">⏱️ <strong id="quizTimer">25</strong>d</span>
+          </div>
+        </div>
+
+        <div class="quiz-topic-tag" id="quizTopicTag">Kisah Nabi</div>
+        <h3 class="quiz-question" id="quizQuestion">Pertanyaan...</h3>
+
+        <div class="quiz-helpers">
+          <button class="btn btn-small btn-secondary" id="btnFifty" type="button">✂️ 50:50 (<span id="fiftyLeft">1</span>)</button>
+          <button class="btn btn-small btn-secondary" id="btnQuizHint" type="button">💡 Petunjuk (<span id="hintLeft">2</span>)</button>
+        </div>
+        <div class="hint-bubble hidden" id="quizHintBubble"></div>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="fact-box hidden" id="quizExplainBox"></div>
+
+        <div class="action-bar">
+          <button class="btn btn-primary hidden" id="btnQuizNext" type="button">Soal Berikutnya →</button>
+        </div>
+      </div>
+
+      <!-- Quiz Summary -->
+      <div class="panel quiz-summary hidden" id="quizSummary"></div>
+    </section>
+
+    <!-- MAP VIEW -->
+    <section id="viewMap" class="view" aria-label="Peta Petualangan">
+      <div class="view-header">
+        <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
+        <div>
+          <h2>🗺️ Peta Petualangan Sejarah</h2>
+          <p>Klik setiap penanda lokasi untuk membuka kisah singkat dan mendapatkan XP penjelajah!</p>
+        </div>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" data-map="hijrah" type="button">🐪 Jejak Hijrah & Dakwah Nabi</button>
+        <button class="tab-btn" data-map="wali" type="button">🏝️ Jejak Dakwah Wali Songo</button>
+      </div>
+
+      <div class="map-layout">
+        <div class="panel map-canvas-panel">
+          <div class="map-progress-line">
+            <span id="mapProgressText">Lokasi dijelajahi: 0 / 5</span>
+          </div>
+          <div class="map-svg-wrap" id="mapSvgWrap"></div>
+        </div>
+
+        <div class="panel map-story-panel" id="mapStoryPanel">
+          <div class="story-placeholder">
+            <div class="placeholder-icon">🧭</div>
+            <h3>Pilih Titik di Peta</h3>
+            <p>Klik salah satu penanda berkilau di sebelah kiri untuk membaca kisah bersejarahnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Jejak Cahaya Islam</strong> — Media Belajar Interaktif SKI SD/MI. Progres tersimpan otomatis di browser ini.</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- NAME MODAL -->
+  <div class="modal-backdrop hidden" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="modal-card">
+      <h3 id="nameModalTitle">Halo, Penjelajah Kecil!</h3>
+      <p>Tulis nama panggilanmu agar muncul di papan skor dan sertifikat belajar.</p>
+      <input type="text" id="nameInput" maxlength="28" placeholder="Contoh: Aisyah / Farhan" autocomplete="off">
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnNameCancel" type="button">Batal</button>
+        <button class="btn btn-primary" id="btnNameSave" type="button">Simpan Nama</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE / RAPOR MODAL -->
+  <div class="modal-backdrop hidden" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="certificate" id="printableCert">
+        <div class="cert-border">
+          <div class="cert-header">
+            <span class="cert-icon">🌙</span>
+            <h3 id="certModalTitle">Sertifikat Penjelajah Sejarah Islam</h3>
+            <p class="cert-sub">Game Edukasi SKI SD/MI — Jejak Cahaya</p>
+          </div>
+          <p class="cert-given">Diberikan dengan bangga kepada:</p>
+          <div class="cert-name" id="certName">Santri Cilik</div>
+          <p class="cert-desc">Telah semangat belajar sejarah Nabi Muhammad SAW, Khulafaur Rasyidin, dan Wali Songo.</p>
+          <div class="cert-stats">
+            <div><strong id="certLevel">Lv. 1</strong><span>Tingkat</span></div>
+            <div><strong id="certXp">0 XP</strong><span>Total XP</span></div>
+            <div><strong id="certQuizBest">-</strong><span>Skor Kuis Terbaik</span></div>
+            <div><strong id="certBadges">0/6</strong><span>Lencana</span></div>
+          </div>
+          <div class="cert-badges-row" id="certBadgeList"></div>
+          <div class="cert-date" id="certDate"></div>
+        </div>
+      </div>
+      <div class="modal-actions no-print">
+        <button class="btn btn-ghost" id="btnResetProgress" type="button">🗑️ Reset Progres</button>
+        <button class="btn btn-secondary" id="btnCertPrint" type="button">🖨️ Cetak / PDF</button>
+        <button class="btn btn-primary" id="btnCertClose" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
