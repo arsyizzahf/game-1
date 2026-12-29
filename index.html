@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jejak Cahaya Islam — Game Edukasi SKI SD/MI</title>
-  <meta name="description" content="Game interaktif Sejarah Kebudayaan Islam (SKI) untuk siswa SD/MI: Garis Waktu Sejarah, Pasangkan Tokoh, Kuis Cerdas, dan Peta Interaktif.">
+  <title>Jejak Sunan Gunung Jati — Game Edukasi SKI SD/MI</title>
+  <meta name="description" content="Game interaktif SKI SD/MI materi Sunan Gunung Jati (Syarif Hidayatullah): Garis Waktu Kehidupan, Pasangkan Tokoh, Kuis Cerdas, dan Peta Dakwah Jawa Barat.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>Jejak Cahaya</strong>
+          <strong>Sunan Gunung Jati</strong>
           <small>Game SKI SD/MI</small>
         </span>
       </button>
@@ -51,9 +51,9 @@
     <section id="viewHome" class="view active" aria-label="Beranda">
       <div class="hero">
         <div class="hero-content">
-          <span class="hero-badge">📚 Kurikulum Merdeka · SD/MI Kelas 3–6</span>
-          <h1>Jelajahi Sejarah Kebudayaan Islam dengan Seru!</h1>
-          <p>Belajar kisah Nabi Muhammad SAW, Khulafaur Rasyidin, dan dakwah Wali Songo lewat permainan interaktif, teka-teki waktu, kartu pasangan, dan peta petualangan.</p>
+          <span class="hero-badge">📚 Materi SKI SD/MI · Wali Songo Jawa Barat</span>
+          <h1>Petualangan Belajar Kisah Sunan Gunung Jati!</h1>
+          <p>Kenali perjalanan <strong>Syarif Hidayatullah</strong> dari Mesir hingga Cirebon, dakwahnya yang santun di Jawa Barat, Masjid Agung Sang Cipta Rasa, serta wasiat mulia <em>&ldquo;Ingsun titip tajug lan fakir miskin.&rdquo;</em></p>
           <div class="hero-progress">
             <div class="progress-meta">
               <span id="rankTitle">Santri Pemula</span>
@@ -65,7 +65,7 @@
           </div>
           <div class="hero-actions">
             <button class="btn btn-primary" data-go="quiz" type="button">🚀 Mulai Kuis Sekarang</button>
-            <button class="btn btn-secondary" data-go="map" type="button">🗺️ Buka Peta Sejarah</button>
+            <button class="btn btn-secondary" data-go="map" type="button">🗺️ Buka Peta Dakwah</button>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -73,61 +73,61 @@
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#173459"/>
-                <stop offset="65%" stop-color="#226068"/>
-                <stop offset="100%" stop-color="#e9b96e"/>
+                <stop offset="60%" stop-color="#1f5d6b"/>
+                <stop offset="100%" stop-color="#e8bc72"/>
               </linearGradient>
-              <linearGradient id="domeGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1f9d7e"/>
-                <stop offset="100%" stop-color="#0e5b48"/>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a8432b"/>
+                <stop offset="100%" stop-color="#6e2618"/>
               </linearGradient>
             </defs>
             <rect x="0" y="0" width="360" height="280" rx="28" fill="url(#skyGrad)"/>
             <!-- Stars -->
-            <circle cx="55" cy="48" r="2.2" fill="#fff3c4"/>
-            <circle cx="118" cy="34" r="1.8" fill="#fff3c4"/>
-            <circle cx="235" cy="42" r="2.4" fill="#fff3c4"/>
-            <circle cx="308" cy="66" r="2" fill="#fff3c4"/>
-            <circle cx="192" cy="76" r="1.6" fill="#fff3c4"/>
-            <circle cx="72" cy="108" r="1.5" fill="#fff3c4"/>
+            <circle cx="54" cy="42" r="2.2" fill="#fff3c4"/>
+            <circle cx="118" cy="30" r="1.8" fill="#fff3c4"/>
+            <circle cx="222" cy="38" r="2.4" fill="#fff3c4"/>
+            <circle cx="310" cy="64" r="2" fill="#fff3c4"/>
             <!-- Crescent moon -->
-            <path d="M278 36a26 26 0 1 0 22 40 21 21 0 1 1-22-40Z" fill="#f7cb5e"/>
-            <!-- Desert hills -->
-            <path d="M0 228 Q90 190 185 224 T360 216 L360 280 L0 280 Z" fill="#d69c47"/>
-            <path d="M0 245 Q120 218 240 246 T360 238 L360 280 L0 280 Z" fill="#b77d32"/>
-            <!-- Mosque silhouette -->
-            <g transform="translate(56, 86)">
-              <!-- Minarets -->
-              <rect x="14" y="38" width="18" height="106" rx="4" fill="#f9efd7"/>
-              <path d="M12 38 L23 12 L34 38 Z" fill="#17856b"/>
-              <circle cx="23" cy="10" r="3" fill="#f4c453"/>
-              <rect x="216" y="38" width="18" height="106" rx="4" fill="#f9efd7"/>
-              <path d="M214 38 L225 12 L236 38 Z" fill="#17856b"/>
-              <circle cx="225" cy="10" r="3" fill="#f4c453"/>
-              <!-- Side domes -->
-              <path d="M48 106 Q70 68 92 106 Z" fill="url(#domeGrad)"/>
-              <path d="M156 106 Q178 68 200 106 Z" fill="url(#domeGrad)"/>
-              <!-- Main dome -->
-              <path d="M78 102 Q124 22 170 102 Z" fill="url(#domeGrad)"/>
-              <rect x="122" y="42" width="4" height="16" fill="#f4c453"/>
-              <circle cx="124" cy="40" r="4.5" fill="#f4c453"/>
-              <!-- Building body -->
-              <rect x="38" y="102" width="172" height="46" rx="4" fill="#fff7e6"/>
-              <!-- Door & windows -->
-              <path d="M108 148 V124 Q124 108 140 124 V148 Z" fill="#173459"/>
-              <path d="M62 140 V124 Q70 116 78 124 V140 Z" fill="#226068"/>
-              <path d="M170 140 V124 Q178 116 186 124 V140 Z" fill="#226068"/>
-              <rect x="32" y="144" width="184" height="8" rx="4" fill="#e5caa0"/>
+            <path d="M278 34a24 24 0 1 0 20 37 19 19 0 1 1-20-37Z" fill="#f7cb5e"/>
+            <!-- Stylized Mega Mendung clouds -->
+            <g class="float-slow" opacity="0.88">
+              <path d="M26 98 Q42 80 62 88 Q74 72 96 82 Q112 84 114 98 Z" fill="#5aa0b5"/>
+              <path d="M36 98 Q48 86 64 92 Q74 82 90 88 Q102 90 104 98 Z" fill="#9cd0dc"/>
             </g>
-            <!-- Lantern left & right -->
-            <g class="float-slow" transform="translate(36, 78)">
-              <line x1="8" y1="-22" x2="8" y2="0" stroke="#f7cb5e" stroke-width="2"/>
-              <rect x="0" y="0" width="16" height="22" rx="6" fill="#f7cb5e"/>
-              <rect x="4" y="4" width="8" height="14" rx="4" fill="#fff7d6"/>
+            <g class="float-delay" opacity="0.85">
+              <path d="M238 118 Q256 98 278 106 Q292 92 314 102 Q330 105 332 118 Z" fill="#5aa0b5"/>
+              <path d="M250 118 Q262 106 280 111 Q292 102 308 108 Q318 110 320 118 Z" fill="#9cd0dc"/>
             </g>
-            <g class="float-delay" transform="translate(314, 96)">
-              <line x1="8" y1="-22" x2="8" y2="0" stroke="#f7cb5e" stroke-width="2"/>
-              <rect x="0" y="0" width="16" height="22" rx="6" fill="#f7cb5e"/>
-              <rect x="4" y="4" width="8" height="14" rx="4" fill="#fff7d6"/>
+            <!-- Coastal hills (Gunung Jati) -->
+            <path d="M0 226 Q75 170 165 215 Q265 162 360 218 L360 280 L0 280 Z" fill="#17785f"/>
+            <path d="M0 242 Q110 218 230 244 T360 236 L360 280 L0 280 Z" fill="#0f5b48"/>
+            <!-- Tiered Nusantara Mosque (inspired by Masjid Agung Sang Cipta Rasa) -->
+            <g transform="translate(80, 96)">
+              <!-- Main base building -->
+              <rect x="26" y="96" width="148" height="52" rx="4" fill="#fff6e3"/>
+              <rect x="18" y="142" width="164" height="10" rx="4" fill="#d9b785"/>
+              <!-- Tiered tajug roof -->
+              <polygon points="10,98 100,66 190,98" fill="url(#roofGrad)"/>
+              <polygon points="36,72 100,44 164,72" fill="url(#roofGrad)"/>
+              <polygon points="62,48 100,18 138,48" fill="url(#roofGrad)"/>
+              <!-- Mustaka finial -->
+              <rect x="98" y="8" width="4" height="12" fill="#f4c453"/>
+              <circle cx="100" cy="7" r="4.5" fill="#f4c453"/>
+              <!-- Arched doors -->
+              <path d="M84 148 V120 Q100 104 116 120 V148 Z" fill="#173459"/>
+              <path d="M46 142 V124 Q55 114 64 124 V142 Z" fill="#226068"/>
+              <path d="M136 142 V124 Q145 114 154 124 V142 Z" fill="#226068"/>
+            </g>
+            <!-- Lanterns -->
+            <g class="float-slow" transform="translate(38, 128)">
+              <line x1="8" y1="-20" x2="8" y2="0" stroke="#f7cb5e" stroke-width="2"/>
+              <rect x="0" y="0" width="16" height="20" rx="6" fill="#f7cb5e"/>
+              <rect x="4" y="4" width="8" height="12" rx="4" fill="#fff7d6"/>
+            </g>
+            <g class="float-delay" transform="translate(306, 134)">
+              <line x1="8" y1="-20" x2="8" y2="0" stroke="#f7cb5e" stroke-width="2"/>
+              <rect x="0" y="0" width="16" height="20" rx="6" fill="#f7cb5e"/>
+              <rect x="4" y="4" width="8" height="12" rx="4" fill="#fff7d6"/>
             </g>
           </svg>
         </div>
@@ -137,8 +137,8 @@
       <div class="mode-grid">
         <button class="mode-card mode-emerald" data-go="timeline" type="button">
           <div class="mode-icon">⏳</div>
-          <h3>Garis Waktu Sejarah</h3>
-          <p>Urutkan peristiwa penting dari Tahun Gajah, hijrah ke Madinah, hingga dakwah Wali Songo.</p>
+          <h3>Garis Waktu Sunan</h3>
+          <p>Urutkan kisah hidup Syarif Hidayatullah dari lahir di Mesir, memimpin Cirebon, hingga wasiat terakhirnya.</p>
           <div class="mode-meta">
             <span>3 Babak</span>
             <span id="metaTimeline">Belum selesai</span>
@@ -147,8 +147,8 @@
 
         <button class="mode-card mode-gold" data-go="match" type="button">
           <div class="mode-icon">🃏</div>
-          <h3>Pasangkan Tokoh</h3>
-          <p>Cocokkan nama Khulafaur Rasyidin, Wali Songo, dan tempat bersejarah dengan ciri khasnya.</p>
+          <h3>Pasangkan Tokoh & Karya</h3>
+          <p>Cocokkan keluarga, tokoh sezaman, bangunan bersejarah, wasiat, serta nilai teladan Sunan Gunung Jati.</p>
           <div class="mode-meta">
             <span>3 Set</span>
             <span id="metaMatch">Belum selesai</span>
@@ -158,7 +158,7 @@
         <button class="mode-card mode-blue" data-go="quiz" type="button">
           <div class="mode-icon">🧠</div>
           <h3>Kuis Cerdas SKI</h3>
-          <p>Jawab 10 soal seru dengan bantuan 50:50, petunjuk, kombo bintang, dan pembahasan instan.</p>
+          <p>Jawab 10 soal seru khusus materi Sunan Gunung Jati dengan bantuan 50:50, petunjuk, dan pembahasan.</p>
           <div class="mode-meta">
             <span>20 Bank Soal</span>
             <span id="metaQuiz">Skor terbaik: -</span>
@@ -167,8 +167,8 @@
 
         <button class="mode-card mode-coral" data-go="map" type="button">
           <div class="mode-icon">🗺️</div>
-          <h3>Peta Petualangan</h3>
-          <p>Klik titik lokasi pada peta hijrah Nabi dan peta dakwah Wali Songo untuk membaca kisah singkat.</p>
+          <h3>Peta Dakwah</h3>
+          <p>Jelajahi perjalanan menuntut ilmu dari Mesir ke Jawa serta penyebaran Islam di Cirebon dan Banten.</p>
           <div class="mode-meta">
             <span>2 Peta</span>
             <span id="metaMap">0/10 lokasi</span>
@@ -186,11 +186,11 @@
     </section>
 
     <!-- TIMELINE VIEW -->
-    <section id="viewTimeline" class="view" aria-label="Garis Waktu Sejarah">
+    <section id="viewTimeline" class="view" aria-label="Garis Waktu Sunan Gunung Jati">
       <div class="view-header">
         <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
         <div>
-          <h2>⏳ Garis Waktu Sejarah</h2>
+          <h2>⏳ Garis Waktu Sunan Gunung Jati</h2>
           <p>Seret atau klik kartu peristiwa untuk menyusunnya dari yang paling awal hingga paling akhir.</p>
         </div>
       </div>
@@ -220,11 +220,11 @@
     </section>
 
     <!-- MATCH VIEW -->
-    <section id="viewMatch" class="view" aria-label="Pasangkan Tokoh">
+    <section id="viewMatch" class="view" aria-label="Pasangkan Tokoh dan Karya">
       <div class="view-header">
         <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
         <div>
-          <h2>🃏 Pasangkan Tokoh & Tempat</h2>
+          <h2>🃏 Pasangkan Tokoh, Karya & Teladan</h2>
           <p>Klik satu kartu di kiri lalu klik pasangannya yang cocok di kanan!</p>
         </div>
       </div>
@@ -243,11 +243,11 @@
 
         <div class="match-columns">
           <div>
-            <h3 class="col-title">Tokoh / Tempat</h3>
+            <h3 class="col-title">Tokoh / Karya / Istilah</h3>
             <div class="match-list" id="matchLeft"></div>
           </div>
           <div>
-            <h3 class="col-title">Ciri Khas / Peran Penting</h3>
+            <h3 class="col-title">Penjelasan / Peran Penting</h3>
             <div class="match-list" id="matchRight"></div>
           </div>
         </div>
@@ -258,11 +258,11 @@
     </section>
 
     <!-- QUIZ VIEW -->
-    <section id="viewQuiz" class="view" aria-label="Kuis Cerdas SKI">
+    <section id="viewQuiz" class="view" aria-label="Kuis Cerdas SKI Sunan Gunung Jati">
       <div class="view-header">
         <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
         <div>
-          <h2>🧠 Kuis Cerdas SKI</h2>
+          <h2>🧠 Kuis Cerdas Sunan Gunung Jati</h2>
           <p>Pilih topik dan mode bermain, lalu kumpulkan skor terbaik serta kombo bintang!</p>
         </div>
       </div>
@@ -273,9 +273,9 @@
           <label class="setup-label">Pilih Topik Soal:</label>
           <div class="pill-group" id="quizTopicGroup">
             <button class="pill-choice selected" data-topic="semua" type="button">🌟 Semua Topik</button>
-            <button class="pill-choice" data-topic="nabi" type="button">🕌 Kisah Nabi Muhammad</button>
-            <button class="pill-choice" data-topic="khalifah" type="button">👑 Khulafaur Rasyidin</button>
-            <button class="pill-choice" data-topic="wali" type="button">🇮🇩 Wali Songo</button>
+            <button class="pill-choice" data-topic="biografi" type="button">📜 Biografi & Keluarga</button>
+            <button class="pill-choice" data-topic="dakwah" type="button">🕌 Dakwah & Kepemimpinan</button>
+            <button class="pill-choice" data-topic="teladan" type="button">💎 Teladan & Warisan</button>
           </div>
         </div>
         <div class="setup-group">
@@ -306,7 +306,7 @@
           </div>
         </div>
 
-        <div class="quiz-topic-tag" id="quizTopicTag">Kisah Nabi</div>
+        <div class="quiz-topic-tag" id="quizTopicTag">Biografi & Keluarga</div>
         <h3 class="quiz-question" id="quizQuestion">Pertanyaan...</h3>
 
         <div class="quiz-helpers">
@@ -329,18 +329,18 @@
     </section>
 
     <!-- MAP VIEW -->
-    <section id="viewMap" class="view" aria-label="Peta Petualangan">
+    <section id="viewMap" class="view" aria-label="Peta Dakwah Sunan Gunung Jati">
       <div class="view-header">
         <button class="btn btn-back" data-go="home" type="button">← Beranda</button>
         <div>
-          <h2>🗺️ Peta Petualangan Sejarah</h2>
-          <p>Klik setiap penanda lokasi untuk membuka kisah singkat dan mendapatkan XP penjelajah!</p>
+          <h2>🗺️ Peta Perjalanan & Dakwah</h2>
+          <p>Klik setiap penanda lokasi untuk membuka kisah singkat Sunan Gunung Jati dan mendapatkan XP!</p>
         </div>
       </div>
 
       <div class="tab-row">
-        <button class="tab-btn active" data-map="hijrah" type="button">🐪 Jejak Hijrah & Dakwah Nabi</button>
-        <button class="tab-btn" data-map="wali" type="button">🏝️ Jejak Dakwah Wali Songo</button>
+        <button class="tab-btn active" data-map="ilmu" type="button">⛵ Perjalanan Menuntut Ilmu</button>
+        <button class="tab-btn" data-map="jabar" type="button">🏝️ Dakwah di Jawa Barat</button>
       </div>
 
       <div class="map-layout">
@@ -363,7 +363,7 @@
   </main>
 
   <footer class="footer">
-    <p><strong>Jejak Cahaya Islam</strong> — Media Belajar Interaktif SKI SD/MI. Progres tersimpan otomatis di browser ini.</p>
+    <p><strong>Jejak Sunan Gunung Jati</strong> — Media Belajar Interaktif SKI SD/MI. Progres tersimpan otomatis di browser ini.</p>
   </footer>
 
   <!-- TOAST -->
@@ -389,12 +389,12 @@
         <div class="cert-border">
           <div class="cert-header">
             <span class="cert-icon">🌙</span>
-            <h3 id="certModalTitle">Sertifikat Penjelajah Sejarah Islam</h3>
-            <p class="cert-sub">Game Edukasi SKI SD/MI — Jejak Cahaya</p>
+            <h3 id="certModalTitle">Sertifikat Sahabat Sejarah — Sunan Gunung Jati</h3>
+            <p class="cert-sub">Game Edukasi SKI SD/MI · Jejak Cahaya Cirebon</p>
           </div>
           <p class="cert-given">Diberikan dengan bangga kepada:</p>
           <div class="cert-name" id="certName">Santri Cilik</div>
-          <p class="cert-desc">Telah semangat belajar sejarah Nabi Muhammad SAW, Khulafaur Rasyidin, dan Wali Songo.</p>
+          <p class="cert-desc">Telah semangat mempelajari biografi, perjuangan dakwah, warisan budaya, dan keteladanan Sunan Gunung Jati.</p>
           <div class="cert-stats">
             <div><strong id="certLevel">Lv. 1</strong><span>Tingkat</span></div>
             <div><strong id="certXp">0 XP</strong><span>Total XP</span></div>
