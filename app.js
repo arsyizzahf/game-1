@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "jejak_cahaya_ski_v1";
+  const STORAGE_KEY = "jejak_sunan_gunung_jati_v1";
 
   const DEFAULT_STATE = {
     playerName: "Santri Cilik",
@@ -18,10 +18,10 @@
   const RANKS = [
     { min: 0, lv: 1, title: "Santri Pemula" },
     { min: 100, lv: 2, title: "Pencari Ilmu" },
-    { min: 220, lv: 3, title: "Pelajar Teladan" },
-    { min: 360, lv: 4, title: "Penjelajah Sejarah" },
-    { min: 520, lv: 5, title: "Sahabat Cilik SKI" },
-    { min: 720, lv: 6, title: "Juara Jejak Cahaya" },
+    { min: 220, lv: 3, title: "Pejuang Kebaikan" },
+    { min: 360, lv: 4, title: "Penjelajah Cirebon" },
+    { min: 520, lv: 5, title: "Sahabat Teladan" },
+    { min: 720, lv: 6, title: "Juara Kisah Wali" },
   ];
 
   const BADGES = [
@@ -29,135 +29,135 @@
     { id: "timeline_master", emoji: "⏳", name: "Ahli Waktu", desc: "Selesaikan 1 babak Garis Waktu" },
     { id: "match_sharp", emoji: "🃏", name: "Ingatan Tajam", desc: "Selesaikan 1 set Pasangkan" },
     { id: "quiz_star", emoji: "🌟", name: "Bintang Kuis", desc: "Raih skor minimal 80 di Kuis" },
-    { id: "map_explorer", emoji: "🗺️", name: "Penjelajah Peta", desc: "Kunjungi semua 10 titik peta" },
-    { id: "xp_collector", emoji: "🏆", name: "Kolektor Cahaya", desc: "Kumpulkan 500 XP" },
+    { id: "map_explorer", emoji: "🗺️", name: "Penjelajah Dakwah", desc: "Kunjungi semua 10 titik peta" },
+    { id: "xp_collector", emoji: "🏆", name: "Pejuang Tajug", desc: "Kumpulkan 500 XP" },
   ];
 
   const TIMELINE_STAGES = [
     {
-      id: "nabi",
-      label: "Babak 1: Masa Kenabian",
-      hint: "Mulai dari peristiwa kelahiran Nabi Muhammad SAW di Makkah hingga hijrah ke Madinah.",
-      summary: "Dari Tahun Gajah hingga Hijrah (622 M), Rasulullah berdakwah dengan sabar, jujur, dan penuh kasih sayang.",
+      id: "ilmu",
+      label: "Babak 1: Masa Muda & Menuntut Ilmu",
+      hint: "Mulai dari kelahiran Syarif Hidayatullah di Mesir hingga pertemuannya dengan paman di Cirebon.",
+      summary: "Sejak muda, Syarif Hidayatullah rajin menuntut ilmu agama hingga ke negeri jauh sebelum mengabdi di tanah leluhurnya.",
       events: [
-        { id: "n1", title: "Kelahiran di Tahun Gajah", hint: "± 570 M · Makkah" },
-        { id: "n2", title: "Wafatnya Ibunda Aminah", hint: "Usia Nabi 6 tahun" },
-        { id: "n3", title: "Wahyu Pertama di Gua Hira", hint: "Usia Nabi 40 tahun" },
-        { id: "n4", title: "Dakwah Terang-terangan", hint: "Bukit Shafa, Makkah" },
-        { id: "n5", title: "Hijrah ke Madinah", hint: "Tahun 622 M" },
+        { id: "i1", title: "Lahirnya Syarif Hidayatullah", hint: "± 1448 M · Mesir" },
+        { id: "i2", title: "Dididik oleh Syarif Abdullah & Nyai Rara Santang", hint: "Masa kecil berakhlak mulia" },
+        { id: "i3", title: "Menuntut Ilmu di Mesir & Makkah", hint: "Belajar tafsir, fikih & akhlak" },
+        { id: "i4", title: "Tiba di Jawa & Berguru ke Sunan Ampel", hint: "Pesantren Ampel Denta, Surabaya" },
+        { id: "i5", title: "Menuju Cirebon Menemui Pangeran Walangsungsang", hint: "Awal dakwah di Jawa Barat" },
       ],
     },
     {
-      id: "madinah",
-      label: "Babak 2: Madinah & Khulafaur Rasyidin",
-      hint: "Urutkan mulai dari pembangunan Masjid Nabawi hingga kepemimpinan Khalifah Umar bin Khattab.",
-      summary: "Di Madinah, umat Islam membangun persaudaraan kuat, lalu dilanjutkan kepemimpinan adil Khulafaur Rasyidin.",
+      id: "cirebon",
+      label: "Babak 2: Dakwah & Kesultanan Cirebon",
+      hint: "Urutkan dari awal dakwah di Cirebon hingga pembebasan Sunda Kelapa menjadi Jayakarta.",
+      summary: "Sunan Gunung Jati berhasil memadukan peran sebagai ulama (pendakwah) dan umara (pemimpin adil) di Jawa Barat.",
       events: [
-        { id: "m1", title: "Membangun Masjid Nabawi", hint: "Pusat ibadah di Madinah" },
-        { id: "m2", title: "Perjanjian Hudaibiyah", hint: "Perjanjian damai (6 H)" },
-        { id: "m3", title: "Fathu Makkah", hint: "Pembebasan kota Makkah (8 H)" },
-        { id: "m4", title: "Khilafah Abu Bakar Ash-Shiddiq", hint: "Khalifah pertama" },
-        { id: "m5", title: "Khilafah Umar bin Khattab", hint: "Menetapkan kalender Hijriah" },
+        { id: "c1", title: "Berdakwah di Cirebon & Dikenal Sunan Gunung Jati", hint: "Pendekatan damai & santun" },
+        { id: "c2", title: "Memimpin Kesultanan Cirebon", hint: "Menggantikan sang paman" },
+        { id: "c3", title: "Membangun Masjid Agung Sang Cipta Rasa", hint: "Gotong royong bersama para wali" },
+        { id: "c4", title: "Menyebarkan Islam ke Wilayah Banten", hint: "Memperluas dakwah Jawa Barat" },
+        { id: "c5", title: "Pembebasan Sunda Kelapa (Jayakarta)", hint: "Tahun 1527 M bersama Fatahillah" },
       ],
     },
     {
-      id: "wali",
-      label: "Babak 3: Wali Songo di Nusantara",
-      hint: "Urutkan dari generasi paling awal (Sunan Gresik) hingga penyebar Islam di Jawa Barat (Sunan Gunung Jati).",
-      summary: "Wali Songo menyebarkan Islam di tanah Jawa secara damai melalui pendidikan, budaya, dan keteladanan akhlak.",
+      id: "warisan",
+      label: "Babak 3: Warisan & Teladan Abadi",
+      hint: "Urutkan mulai dari estafet kepemimpinan di Banten hingga kenangan sejarah sepanjang masa.",
+      summary: "Pesan mulia Sunan Gunung Jati 'Ingsun titip tajug lan fakir miskin' selalu mengingatkan kita untuk rajin beribadah dan peduli sesama.",
       events: [
-        { id: "w1", title: "Sunan Gresik (Maulana Malik Ibrahim)", hint: "Pelopor awal di Jawa Timur" },
-        { id: "w2", title: "Sunan Ampel (Raden Rahmat)", hint: "Pesantren Ampel Denta" },
-        { id: "w3", title: "Sunan Bonang", hint: "Dakwah lewat gamelan" },
-        { id: "w4", title: "Sunan Kalijaga", hint: "Dakwah lewat wayang kulit" },
-        { id: "w5", title: "Sunan Gunung Jati", hint: "Dakwah di wilayah Cirebon" },
+        { id: "w1", title: "Maulana Hasanuddin Memimpin Banten", hint: "Putra Sunan Gunung Jati" },
+        { id: "w2", title: "Wasiat 'Ingsun titip tajug lan fakir miskin'", hint: "Pesan ibadah & kepedulian sosial" },
+        { id: "w3", title: "Wafat pada Tahun 1568 M", hint: "Mengakhiri pengabdian panjang" },
+        { id: "w4", title: "Dimakamkan di Astana Gunung Jati", hint: "Cirebon, Jawa Barat" },
+        { id: "w5", title: "Dikenang sebagai Wali Songo Jawa Barat", hint: "Teladan ulama & pemimpin adil" },
       ],
     },
   ];
 
   const MATCH_SETS = [
     {
-      id: "sahabat",
-      label: "Sahabat & Khalifah",
+      id: "keluarga",
+      label: "Keluarga & Tokoh",
       pairs: [
-        { id: "s1", left: "Abu Bakar Ash-Shiddiq", right: "Khalifah pertama yang selalu membenarkan Nabi", fact: "Beliau bergelar Ash-Shiddiq karena menjadi orang pertama yang mempercayai peristiwa Isra Mi'raj." },
-        { id: "s2", left: "Umar bin Khattab", right: "Bergelar Al-Faruq & penetap kalender Hijriah", fact: "Al-Faruq artinya pembeda antara yang benar (haq) dan yang salah (batil)." },
-        { id: "s3", left: "Utsman bin Affan", right: "Bergelar Dzunnurain & penyempurna mushaf Al-Qur'an", fact: "Dzunnurain berarti pemilik dua cahaya karena menikahi dua putri Rasulullah." },
-        { id: "s4", left: "Ali bin Abi Thalib", right: "Sepupu Nabi & dijuluki Gerbang Ilmu", fact: "Ali termasuk golongan anak-anak pertama yang masuk Islam dan sangat pemberani." },
-        { id: "s5", left: "Bilal bin Rabah", right: "Muazin pertama dalam sejarah Islam", fact: "Suara merdu Bilal mengumandangkan azan pertama kali di Masjid Nabawi." },
-        { id: "s6", left: "Khadijah binti Khuwailid", right: "Istri pertama & pendukung utama dakwah awal", fact: "Beliau menenangkan hati Rasulullah saat pertama kali menerima wahyu di Gua Hira." },
+        { id: "k1", left: "Syarif Hidayatullah", right: "Nama asli Sunan Gunung Jati", fact: "Beliau lahir sekitar tahun 1448 M dan menjadi satu-satunya anggota Wali Songo yang berdakwah utama di Jawa Barat." },
+        { id: "k2", left: "Syarif Abdullah", right: "Ayah Sunan Gunung Jati yang berasal dari Mesir", fact: "Ayah beliau dikenal sebagai bangsawan yang taat beragama dan mendidik anaknya dengan disiplin." },
+        { id: "k3", left: "Nyai Rara Santang", right: "Ibunda Sunan Gunung Jati, putri Prabu Siliwangi", fact: "Setelah memeluk Islam, beliau berganti nama menjadi Syarifah Mudaim." },
+        { id: "k4", left: "Pangeran Walangsungsang", right: "Paman sekaligus pendiri awal Cirebon", fact: "Juga dikenal dengan nama Pangeran Cakrabuana; beliau mendukung Syarif Hidayatullah memimpin Cirebon." },
+        { id: "k5", left: "Maulana Hasanuddin", right: "Putra Sunan Gunung Jati & pendiri Kesultanan Banten", fact: "Ia meneruskan dakwah Islam secara damai di wilayah Banten dan sekitarnya." },
+        { id: "k6", left: "Sunan Ampel", right: "Guru Syarif Hidayatullah di Surabaya", fact: "Sebelum menetap di Cirebon, Sunan Gunung Jati menimba ilmu di Pesantren Ampel Denta." },
       ],
     },
     {
-      id: "walisongo",
-      label: "Wali Songo",
+      id: "karya",
+      label: "Karya, Tempat & Wasiat",
       pairs: [
-        { id: "ws1", left: "Sunan Gresik", right: "Berdakwah pertama di Gresik & ahli pengobatan", fact: "Nama aslinya Maulana Malik Ibrahim dan dikenal sebagai bapak para Wali Songo." },
-        { id: "ws2", left: "Sunan Ampel", right: "Mendirikan Pesantren Ampel Denta & ajaran Moh Limo", fact: "Moh Limo mengajak masyarakat menjauhi lima kebiasaan buruk agar hidup mulia." },
-        { id: "ws3", left: "Sunan Kalijaga", right: "Menyebarkan Islam melalui seni wayang kulit", fact: "Sunan Kalijaga memasukkan nilai budi pekerti Islam ke dalam cerita rakyat." },
-        { id: "ws4", left: "Sunan Kudus", right: "Membangun Menara Kudus yang berarsitektur unik", fact: "Beliau sangat menghormati tradisi dan toleransi masyarakat sekitar." },
-        { id: "ws5", left: "Sunan Bonang", right: "Berdakwah lewat musik gamelan & syair Tombo Ati", fact: "Seni musik digunakan agar pesan kebaikan mudah diingat oleh masyarakat." },
-        { id: "ws6", left: "Sunan Muria", right: "Berdakwah di daerah pedesaan lereng Gunung Muria", fact: "Sunan Muria dekat dengan petani, pedagang, dan masyarakat kecil." },
+        { id: "r1", left: "Ingsun titip tajug lan fakir miskin", right: "Wasiat agar menjaga masjid dan menyantuni kaum miskin", fact: "Pesan singkat berbahasa Jawa Cirebon ini memadukan ketakwaan kepada Allah dengan kepedulian sosial." },
+        { id: "r2", left: "Masjid Agung Sang Cipta Rasa", right: "Masjid bersejarah di dekat Keraton Kasepuhan Cirebon", fact: "Masjid ini memiliki atap tajug bertingkat khas Nusantara dan dibangun secara gotong royong." },
+        { id: "r3", left: "Keraton Pakungwati", right: "Pusat pemerintahan Kesultanan Cirebon pada masanya", fact: "Dari sinilah Sunan Gunung Jati mengatur keamanan, perdagangan, dan kesejahteraan rakyat." },
+        { id: "r4", left: "Astana Gunung Jati", right: "Kompleks pemakaman Sunan Gunung Jati di Cirebon", fact: "Terletak di wilayah Gunung Jati, Cirebon, dan menjadi tempat ziarah sejarah Islam." },
+        { id: "r5", left: "Jayakarta", right: "Nama baru Sunda Kelapa setelah direbut tahun 1527 M", fact: "Nama Jayakarta berarti 'kemenangan yang sempurna' dan menjadi cikal bakal kota Jakarta." },
+        { id: "r6", left: "Fatahillah", right: "Panglima perjuangan pembebasan Sunda Kelapa", fact: "Atas arahan Sunan Gunung Jati dan dukungan Demak, pasukan Fatahillah berhasil mengusir Portugis." },
       ],
     },
     {
-      id: "tempat",
-      label: "Tempat Bersejarah",
+      id: "teladan",
+      label: "Nilai Teladan & Dakwah",
       pairs: [
-        { id: "t1", left: "Gua Hira", right: "Tempat turunnya wahyu pertama QS. Al-Alaq 1–5", fact: "Gua Hira terletak di lereng Jabal Nur tidak jauh dari kota Makkah." },
-        { id: "t2", left: "Gua Tsur", right: "Tempat berlindung Nabi & Abu Bakar saat hijrah", fact: "Di sini Allah melindungi mereka ketika kaum Quraisy mengejar ke Madinah." },
-        { id: "t3", left: "Masjid Quba", right: "Masjid pertama yang dibangun saat tiba di Madinah", fact: "Masjid Quba didirikan sebelum Rasulullah memasuki pusat kota Madinah." },
-        { id: "t4", left: "Masjid Nabawi", right: "Masjid utama & pusat kegiatan umat Islam di Madinah", fact: "Selain tempat ibadah, Masjid Nabawi juga menjadi tempat belajar dan musyawarah." },
-        { id: "t5", left: "Masjidil Haram", right: "Tempat berdirinya Ka'bah sebagai kiblat umat Islam", fact: "Setiap hari umat Islam di seluruh dunia menghadap ke arah Ka'bah saat salat." },
-        { id: "t6", left: "Yatsrib", right: "Nama lama kota Madinah sebelum hijrah Nabi", fact: "Setelah hijrah, Yatsrib berubah nama menjadi Madinatul Munawwarah (kota bercahaya)." },
+        { id: "t1", left: "Belajar ke Mesir & Makkah", right: "Semangat tinggi dalam menuntut ilmu", fact: "Siswa SD dapat meneladani dengan rajin belajar dan tidak mudah menyerah saat menghadapi pelajaran sulit." },
+        { id: "t2", left: "Merawat fakir miskin", right: "Peduli, dermawan, dan suka berbagi", fact: "Berbagi makanan, sedekah, dan membantu teman yang kesusahan adalah wujud nyata ajaran ini." },
+        { id: "t3", left: "Ulama sekaligus Sultan", right: "Memimpin dengan adil dan amanah", fact: "Sunan Gunung Jati tidak hanya pandai berceramah, tetapi juga membangun jalan, pelabuhan, dan irigasi." },
+        { id: "t4", left: "Menghormati budaya lokal", right: "Dakwah yang ramah, santun, dan damai", fact: "Beliau merangkul seni dan tradisi masyarakat agar Islam mudah dipahami tanpa paksaan." },
+        { id: "t5", left: "Melawan pasukan Portugis", right: "Berani membela tanah air dan rakyat", fact: "Membela kedaulatan negeri dilakukan demi melindungi kebebasan dan keamanan warga." },
+        { id: "t6", left: "Gotong royong membangun masjid", right: "Suka bekerja sama dan menjaga persatuan", fact: "Pembangunan Masjid Agung Sang Cipta Rasa menunjukkan kekompakan para wali dan masyarakat." },
       ],
     },
   ];
 
   const QUIZ_BANK = [
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Nabi Muhammad SAW lahir di kota Makkah pada tahun yang disebut...", opts: ["Tahun Gajah", "Tahun Unta", "Tahun Hijriah", "Tahun Damai"], ans: 0, hint: "Saat itu pasukan bergajah Abrahah datang menuju Ka'bah.", exp: "Nabi Muhammad SAW lahir pada Tahun Gajah (sekitar 570 M), bertepatan dengan gagalnya serangan pasukan bergajah pimpinan Abrahah." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Siapakah nama ibu kandung Nabi Muhammad SAW?", opts: ["Khadijah", "Aminah binti Wahb", "Halimah Sa'diyah", "Fatimah"], ans: 1, hint: "Beliau wafat saat Nabi berusia 6 tahun.", exp: "Ibunda Nabi adalah Aminah binti Wahb, sedangkan Halimah Sa'diyah adalah ibu susunya." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Sebelum diangkat menjadi rasul, penduduk Makkah memberi gelar 'Al-Amin' kepada Nabi karena beliau...", opts: ["Sangat kaya raya", "Pandai berdagang", "Dapat dipercaya dan jujur", "Paling kuat berlari"], ans: 2, hint: "Gelar ini berhubungan dengan sifat jujur.", exp: "Al-Amin berarti 'orang yang dapat dipercaya'. Kejujuran Nabi menjadi teladan sejak muda." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Di manakah Nabi Muhammad SAW menerima wahyu pertama?", opts: ["Gua Tsur", "Gua Hira", "Masjid Quba", "Bukit Uhud"], ans: 1, hint: "Terletak di atas Jabal Nur, Makkah.", exp: "Wahyu pertama turun di Gua Hira melalui Malaikat Jibril ketika Rasulullah berusia 40 tahun." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Surah apa yang pertama kali diturunkan kepada Nabi Muhammad SAW?", opts: ["QS. Al-Fatihah 1–7", "QS. Al-Ikhlas 1–4", "QS. Al-Alaq 1–5", "QS. Al-Falaq 1–5"], ans: 2, hint: "Ayat pertamanya berbunyi 'Iqra' (bacalah!).", exp: "Wahyu pertama adalah QS. Al-Alaq ayat 1–5 yang dimulai dengan perintah membaca." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Perintah salat lima waktu diterima Rasulullah SAW pada peristiwa...", opts: ["Fathu Makkah", "Isra Mi'raj", "Hijrah ke Habasyah", "Perjanjian Hudaibiyah"], ans: 1, hint: "Perjalanan malam dari Masjidil Haram ke Masjidil Aqsa lalu ke Sidratul Muntaha.", exp: "Dalam peristiwa Isra Mi'raj, Allah SWT menurunkan perintah salat lima waktu sehari semalam." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Kota tujuan hijrah Nabi Muhammad SAW pada tahun 622 M sebelum bernama Madinah disebut...", opts: ["Thaif", "Yatsrib", "Kairo", "Damaskus"], ans: 1, hint: "Namanya diawali huruf Y.", exp: "Sebelum hijrah, kota Madinah bernama Yatsrib. Penduduknya menyambut Rasulullah dengan penuh suka cita." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Siapakah sahabat yang menemani Nabi Muhammad SAW bersembunyi di Gua Tsur saat hijrah?", opts: ["Umar bin Khattab", "Ali bin Abi Thalib", "Abu Bakar Ash-Shiddiq", "Zaid bin Tsabit"], ans: 2, hint: "Beliau kelak menjadi khalifah pertama.", exp: "Abu Bakar Ash-Shiddiq dengan setia menemani Rasulullah dalam perjalanan hijrah ke Madinah." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Penduduk asli Madinah yang menolong kaum pendatang (Muhajirin) disebut kaum...", opts: ["Quraisy", "Anshar", "Khazraj saja", "Badui"], ans: 1, hint: "Artinya adalah 'para penolong'.", exp: "Rasulullah mempersaudarakan kaum Muhajirin (pendatang dari Makkah) dan kaum Anshar (penolong di Madinah)." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Masjid pertama yang dibangun Rasulullah SAW ketika baru tiba di pinggiran kota Madinah adalah...", opts: ["Masjidil Aqsa", "Masjid Quba", "Masjid Istiqlal", "Masjid Al-Haram"], ans: 1, hint: "Namanya terdiri dari 4 huruf, diawali huruf Q.", exp: "Masjid Quba adalah masjid pertama yang dibangun oleh Rasulullah SAW dalam sejarah Islam." },
-    { topic: "nabi", tag: "Kisah Nabi Muhammad", q: "Saat peristiwa Fathu Makkah (pembebasan Makkah), sikap Rasulullah terhadap penduduk yang dulu memusuhinya adalah...", opts: ["Membalas dengan marah", "Mengusir semuanya", "Memaafkan mereka", "Memberi denda besar"], ans: 2, hint: "Beliau menunjukkan akhlak yang sangat mulia.", exp: "Rasulullah SAW memaafkan penduduk Makkah dan melarang tindakan balas dendam." },
-    { topic: "khalifah", tag: "Khulafaur Rasyidin", q: "Siapakah urutan pertama dari Khulafaur Rasyidin?", opts: ["Umar bin Khattab", "Abu Bakar Ash-Shiddiq", "Utsman bin Affan", "Ali bin Abi Thalib"], ans: 1, hint: "Sahabat terdekat Nabi saat hijrah.", exp: "Urutan Khulafaur Rasyidin: Abu Bakar, Umar, Utsman, dan Ali." },
-    { topic: "khalifah", tag: "Khulafaur Rasyidin", q: "Khalifah yang menetapkan tahun Hijriah sebagai penanggalan umat Islam adalah...", opts: ["Abu Bakar Ash-Shiddiq", "Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib"], ans: 1, hint: "Khalifah kedua yang bergelar Al-Faruq.", exp: "Umar bin Khattab menetapkan awal kalender Hijriah dimulai dari peristiwa hijrah Nabi ke Madinah." },
-    { topic: "khalifah", tag: "Khulafaur Rasyidin", q: "Khalifah ketiga yang berjasa menyalin dan menyeragamkan mushaf Al-Qur'an adalah...", opts: ["Utsman bin Affan", "Abu Bakar Ash-Shiddiq", "Bilal bin Rabah", "Ali bin Abi Thalib"], ans: 0, hint: "Bergelar Dzunnurain (pemilik dua cahaya).", exp: "Mushaf yang diseragamkan pada masa beliau dikenal sebagai Mushaf Utsmani." },
-    { topic: "khalifah", tag: "Khulafaur Rasyidin", q: "Siapakah khalifah keempat sekaligus sepupu dan menantu Nabi Muhammad SAW?", opts: ["Umar bin Khattab", "Muawiyah", "Ali bin Abi Thalib", "Khalid bin Walid"], ans: 2, hint: "Beliau dijuluki 'Gerbang Ilmu'.", exp: "Ali bin Abi Thalib terkenal cerdas, sederhana, dan sangat berani membela kebenaran." },
-    { topic: "wali", tag: "Wali Songo", q: "Siapakah wali yang dijuluki Bapak Wali Songo dan berdakwah pertama kali di Gresik?", opts: ["Sunan Muria", "Sunan Gresik (Maulana Malik Ibrahim)", "Sunan Kudus", "Sunan Kalijaga"], ans: 1, hint: "Namanya sama dengan nama kabupaten di Jawa Timur.", exp: "Maulana Malik Ibrahim (Sunan Gresik) dikenal sebagai pelopor awal penyebaran Islam di tanah Jawa." },
-    { topic: "wali", tag: "Wali Songo", q: "Wali Songo yang terkenal berdakwah menggunakan kesenian wayang kulit adalah...", opts: ["Sunan Kalijaga", "Sunan Ampel", "Sunan Gresik", "Sunan Gunung Jati"], ans: 0, hint: "Nama aslinya Raden Said.", exp: "Sunan Kalijaga menyisipkan pesan moral dan ajaran Islam melalui pertunjukan wayang kulit agar mudah diterima." },
-    { topic: "wali", tag: "Wali Songo", q: "Sunan Ampel mendirikan pesantren terkenal di Surabaya yang bernama Pesantren...", opts: ["Tebuireng", "Ampel Denta", "Gontor", "Lirboyo"], ans: 1, hint: "Diawali kata 'Ampel'.", exp: "Pesantren Ampel Denta melahirkan banyak tokoh pendakwah Islam hebat di Nusantara." },
-    { topic: "wali", tag: "Wali Songo", q: "Ajaran Sunan Kudus yang paling patut kita contoh saat hidup bersama teman berbeda keyakinan adalah...", opts: ["Saling mengejek", "Sikap toleransi dan saling menghormati", "Tidak mau bergaul", "Memaksakan kehendak"], ans: 1, hint: "Menghargai tradisi dan kerukunan bersama.", exp: "Sunan Kudus mengajarkan toleransi yang tinggi sehingga dakwah Islam berjalan damai." },
-    { topic: "wali", tag: "Wali Songo", q: "Salah satu tembang nasihat yang sering dikaitkan dengan dakwah Sunan Bonang adalah...", opts: ["Tombo Ati", "Gundul Pacul", "Apuse", "Yamko Rambe"], ans: 0, hint: "Artinya 'obat hati'.", exp: "Sunan Bonang banyak menggunakan gamelan dan tembang berisi nasihat kebaikan dalam berdakwah." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Siapakah nama asli Sunan Gunung Jati?", opts: ["Raden Patah", "Syarif Hidayatullah", "Raden Said", "Maulana Malik Ibrahim"], ans: 1, hint: "Nama ini diawali kata 'Syarif'.", exp: "Nama asli Sunan Gunung Jati adalah Syarif Hidayatullah." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Sunan Gunung Jati lahir sekitar tahun 1448 M di negara...", opts: ["Mesir", "Jepang", "Spanyol", "Tiongkok"], ans: 0, hint: "Negara ini terkenal dengan Sungai Nil dan ilmu pengetahuan Islam.", exp: "Menurut catatan sejarah yang umum dipelajari di SD/MI, Syarif Hidayatullah lahir di Mesir sekitar tahun 1448 M." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Siapakah nama ayah dari Sunan Gunung Jati?", opts: ["Prabu Siliwangi", "Syarif Abdullah", "Raden Rahmat", "Raden Qasim"], ans: 1, hint: "Sama-sama memiliki gelar 'Syarif'.", exp: "Ayah Sunan Gunung Jati bernama Syarif Abdullah, seorang tokoh bangsawan yang taat beragama." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Ibunda Sunan Gunung Jati, Nyai Rara Santang, adalah putri dari raja Pajajaran yang bernama...", opts: ["Raja Airlangga", "Prabu Siliwangi", "Sultan Agung", "Hayam Wuruk"], ans: 1, hint: "Raja terkenal dari tanah Sunda (Jawa Barat).", exp: "Nyai Rara Santang (Syarifah Mudaim) adalah putri Prabu Siliwangi dari Kerajaan Pajajaran." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Paman Sunan Gunung Jati yang merupakan tokoh pendiri awal Cirebon adalah...", opts: ["Pangeran Walangsungsang", "Pangeran Diponegoro", "Patih Gajah Mada", "Ki Hajar Dewantara"], ans: 0, hint: "Beliau juga dikenal sebagai Pangeran Cakrabuana.", exp: "Pangeran Walangsungsang (Cakrabuana) membuka wilayah Cirebon dan kemudian mendukung keponakannya memimpin." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Saat tiba di tanah Jawa, Sunan Gunung Jati sempat berguru di Pesantren Ampel Denta kepada...", opts: ["Sunan Muria", "Sunan Ampel", "Sunan Giri", "Sunan Kudus"], ans: 1, hint: "Pesantrennya terletak di kota Surabaya.", exp: "Sunan Ampel adalah salah satu guru penting bagi para wali generasi berikutnya, termasuk Sunan Gunung Jati." },
+    { topic: "biografi", tag: "Biografi & Keluarga", q: "Di wilayah provinsi manakah Sunan Gunung Jati terutama menyebarkan agama Islam?", opts: ["Jawa Barat (Cirebon & Banten)", "Bali", "Sulawesi Selatan", "Maluku"], ans: 0, hint: "Kota utamanya adalah Cirebon.", exp: "Sunan Gunung Jati dikenal sebagai satu-satunya anggota Wali Songo yang berdakwah utama di wilayah Jawa Barat." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Apa nama kesultanan yang dipimpin oleh Sunan Gunung Jati?", opts: ["Kesultanan Ternate", "Kesultanan Cirebon", "Kesultanan Aceh", "Kesultanan Banjar"], ans: 1, hint: "Sama dengan nama kotanya di pesisir utara Jawa Barat.", exp: "Sunan Gunung Jati memimpin Kesultanan Cirebon dengan memadukan ajaran Islam dan kesejahteraan rakyat." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Masjid bersejarah peninggalan Sunan Gunung Jati dan para wali di Cirebon bernama...", opts: ["Masjid Agung Sang Cipta Rasa", "Masjid Istiqlal", "Masjid Menara Kudus", "Masjid Baiturrahman"], ans: 0, hint: "Mengandung kata 'Cipta Rasa'.", exp: "Masjid Agung Sang Cipta Rasa terletak di dekat Keraton Kasepuhan Cirebon dan dibangun secara gotong royong." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Siapakah putra Sunan Gunung Jati yang melanjutkan dakwah dan mendirikan Kesultanan Banten?", opts: ["Fatahillah", "Maulana Hasanuddin", "Syarif Abdullah", "Raden Patah"], ans: 1, hint: "Namanya diawali 'Maulana'.", exp: "Maulana Hasanuddin adalah putra Sunan Gunung Jati yang menjadi sultan pertama di Banten." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Pada tahun 1527 M, pasukan Cirebon dan Demak berhasil membebaskan Sunda Kelapa lalu mengganti namanya menjadi...", opts: ["Surabaya", "Jayakarta", "Bandung", "Bogor"], ans: 1, hint: "Artinya 'kemenangan yang sempurna' (cikal bakal Jakarta).", exp: "Sunda Kelapa diganti menjadi Jayakarta pada tahun 1527 M setelah Portugis berhasil diusir." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Siapakah panglima yang diutus memimpin pembebasan Sunda Kelapa dari Portugis?", opts: ["Fatahillah", "Hasanuddin dari Gowa", "Sultan Baabullah", "Pattimura"], ans: 0, hint: "Namanya diabadikan menjadi nama museum terkenal di Jakarta Kota.", exp: "Fatahillah memimpin pasukan mengusir Portugis dari Sunda Kelapa atas dukungan Demak dan Cirebon." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Bagaimana cara Sunan Gunung Jati berdakwah kepada masyarakat Cirebon dan sekitarnya?", opts: ["Dengan marah dan memaksa", "Secara damai, santun, dan menghormati budaya lokal", "Dengan menutup pelabuhan", "Hanya berbicara kepada bangsawan"], ans: 1, hint: "Ciri khas dakwah seluruh Wali Songo.", exp: "Dakwah Sunan Gunung Jati dilakukan dengan lemah lembut, teladan akhlak, serta merangkul budaya setempat." },
+    { topic: "dakwah", tag: "Dakwah & Kepemimpinan", q: "Selain membangun masjid, fasilitas umum apa yang juga dikembangkan Sunan Gunung Jati untuk rakyatnya?", opts: ["Jalan, pelabuhan perdagangan, dan pengairan", "Arena judi", "Istana di atas awan", "Benteng di kutub utara"], ans: 0, hint: "Berhubungan dengan ekonomi dan pertanian warga.", exp: "Sebagai pemimpin yang amanah, beliau memajukan perdagangan pelabuhan, jalan, dan kesejahteraan petani." },
+    { topic: "teladan", tag: "Teladan & Warisan", q: "Wasiat terkenal Sunan Gunung Jati berbunyi...", opts: ["Ingsun titip tajug lan fakir miskin", "Bhinneka Tunggal Ika", "Tut Wuri Handayani", "Sumpah Palapa"], ans: 0, hint: "Mengingatkan kita tentang masjid/surau (tajug) dan kaum miskin.", exp: "Wasiat 'Ingsun titip tajug lan fakir miskin' berarti aku titip surau/masjid dan kaum fakir miskin." },
+    { topic: "teladan", tag: "Teladan & Warisan", q: "Kata 'tajug' dalam wasiat Sunan Gunung Jati memiliki arti...", opts: ["Pasar malam", "Surau / masjid tempat ibadah dan belajar", "Istana raja", "Kapal layar"], ans: 1, hint: "Tempat umat Islam salat berjamaah dan mengaji.", exp: "Tajug adalah sebutan tradisional di Cirebon untuk surau atau masjid tempat beribadah dan menuntut ilmu." },
+    { topic: "teladan", tag: "Teladan & Warisan", q: "Sikap siswa SD yang sesuai dengan pesan 'titip fakir miskin' adalah...", opts: ["Menyembunyikan bekal saat teman lapar", "Suka berbagi dan menyantuni orang yang membutuhkan", "Mengejek teman yang sederhana", "Boros membeli mainan"], ans: 1, hint: "Berkaitan dengan sikap dermawan dan peduli sesama.", exp: "Peduli terhadap orang yang membutuhkan adalah wujud nyata mengamalkan ajaran Sunan Gunung Jati." },
+    { topic: "teladan", tag: "Teladan & Warisan", q: "Sunan Gunung Jati rela belajar jauh hingga ke Timur Tengah. Sikap yang patut kita teladani adalah...", opts: ["Malas membaca buku", "Rajin dan bersemangat menuntut ilmu", "Mudah putus asa", "Suka bermain seharian"], ans: 1, hint: "Semangat saat belajar di sekolah.", exp: "Menuntut ilmu membutuhkan kesungguhan, kesabaran, dan rasa ingin tahu yang tinggi." },
+    { topic: "teladan", tag: "Teladan & Warisan", q: "Di manakah Sunan Gunung Jati dimakamkan setelah wafat pada tahun 1568 M?", opts: ["Astana Gunung Jati, Cirebon", "Gunung Bromo", "Lombok Timur", "Pulau Sumatra"], ans: 0, hint: "Namanya sama dengan gelar beliau.", exp: "Makam Sunan Gunung Jati terletak di kompleks Astana Gunung Jati, Kabupaten Cirebon, Jawa Barat." },
+    { topic: "teladan", tag: "Teladan & Warisan", q: "Mengapa Sunan Gunung Jati disebut sekaligus sebagai 'ulama' dan 'umara'?", opts: ["Karena hanya pandai melukis", "Karena berperan sebagai pendakwah agama sekaligus pemimpin pemerintahan", "Karena suka berlayar saja", "Karena tidak pernah tinggal di Cirebon"], ans: 1, hint: "Ulama = ahli agama, Umara = pemimpin.", exp: "Sunan Gunung Jati adalah guru agama (ulama) sekaligus sultan/pemimpin pemerintahan (umara) yang adil." },
   ];
 
   const MAPS = {
-    hijrah: {
-      title: "Jejak Hijrah & Dakwah Nabi",
+    ilmu: {
+      title: "Perjalanan Menuntut Ilmu Syarif Hidayatullah",
       bg: "#f5e3be",
       pins: [
-        { id: "h_makkah", x: 350, y: 270, label: "Makkah", emoji: "🕋", era: "570–622 M", story: "Di kota Makkah berdiri Ka'bah dan menjadi tempat kelahiran Nabi Muhammad SAW. Di sinilah beliau menerima tugas kenabian dan memulai dakwah dengan penuh kesabaran.", value: "Hikmah: Tetap jujur dan sabar walau menghadapi kesulitan." },
-        { id: "h_hira", x: 425, y: 218, label: "Gua Hira", emoji: "⛰️", era: "610 M", story: "Gua Hira terletak di Jabal Nur. Pada usia 40 tahun, Malaikat Jibril datang membawa wahyu pertama (QS. Al-Alaq 1–5) yang memerintahkan umat manusia untuk membaca dan belajar.", value: "Hikmah: Rajin membaca dan gemar menuntut ilmu." },
-        { id: "h_habasyah", x: 145, y: 315, label: "Habasyah", emoji: "⛵", era: "615 M", story: "Saat kaum muslimin awal mengalami tekanan di Makkah, Rasulullah mengizinkan sebagian sahabat hijrah ke Habasyah (sekarang Ethiopia) yang dipimpin Raja Najasyi yang adil.", value: "Hikmah: Pemimpin yang adil melindungi semua rakyatnya." },
-        { id: "h_tsur", x: 322, y: 336, label: "Gua Tsur", emoji: "🕊️", era: "622 M", story: "Dalam perjalanan hijrah ke Madinah, Nabi Muhammad SAW dan Abu Bakar Ash-Shiddiq bersembunyi di Gua Tsur selama tiga hari untuk menyelamatkan diri dari kejaran musuh.", value: "Hikmah: Berusaha maksimal lalu bertawakal kepada Allah." },
-        { id: "h_madinah", x: 295, y: 120, label: "Madinah", emoji: "🕌", era: "622–632 M", story: "Dahulu bernama Yatsrib. Di sini Rasulullah membangun Masjid Quba, Masjid Nabawi, dan mempersaudarakan kaum Muhajirin dengan Anshar hingga masyarakat hidup rukun dan maju.", value: "Hikmah: Persaudaraan dan saling tolong-menolong membuat kita kuat." },
+        { id: "i_mesir", x: 96, y: 185, label: "Mesir", emoji: "📜", era: "± 1448 M", story: "Syarif Hidayatullah lahir di Mesir dari pasangan Syarif Abdullah dan Nyai Rara Santang. Sejak kecil beliau tumbuh di lingkungan keluarga yang sangat mencintai ilmu dan ibadah.", value: "Hikmah: Pembiasaan baik sejak kecil membentuk akhlak mulia." },
+        { id: "i_makkah", x: 186, y: 215, label: "Makkah", emoji: "🕋", era: "Masa Muda", story: "Beliau menimba ilmu agama ke negeri pusat Islam, termasuk belajar Al-Qur'an, hadis, fikih, dan akhlak dari para ulama besar agar ilmunya luas dan bermanfaat.", value: "Hikmah: Rajin bertanya dan belajar dari guru yang baik." },
+        { id: "i_malaka", x: 325, y: 255, label: "Jalur Laut Nusantara", emoji: "⛵", era: "± 1470 M", story: "Dengan kapal dagang, Syarif Hidayatullah berlayar menuju tanah Jawa untuk menyebarkan cahaya Islam dengan cara yang damai melalui pergaulan dan perdagangan.", value: "Hikmah: Jangan takut berusaha keras demi kebaikan." },
+        { id: "i_ampel", x: 472, y: 280, label: "Ampel Denta", emoji: "📚", era: "Surabaya", story: "Di Pesantren Ampel Denta, Surabaya, beliau berguru kepada Sunan Ampel dan bertemu para wali lainnya untuk mematangkan rencana dakwah di tanah Jawa.", value: "Hikmah: Musyawarah dan belajar bersama membuat dakwah makin kuat." },
+        { id: "i_cirebon", x: 405, y: 195, label: "Cirebon", emoji: "🕌", era: "Tanah Leluhur", story: "Dari Surabaya beliau menuju Cirebon menemui sang paman, Pangeran Walangsungsang. Di sinilah pengabdian besarnya sebagai Sunan Gunung Jati dimulai.", value: "Hikmah: Kembali mengabdi dan berbakti kepada tanah leluhur." },
       ],
     },
-    wali: {
-      title: "Jejak Dakwah Wali Songo",
+    jabar: {
+      title: "Dakwah & Perjuangan di Jawa Barat",
       bg: "#d7ecc8",
       pins: [
-        { id: "w_cirebon", x: 132, y: 215, label: "Cirebon", emoji: "👑", era: "Sunan Gunung Jati", story: "Sunan Gunung Jati (Syarif Hidayatullah) menyebarkan Islam di wilayah Jawa Barat, terutama Cirebon dan Banten, sambil memajukan perdagangan dan kesejahteraan rakyat.", value: "Hikmah: Pemimpin yang baik mengutamakan kesejahteraan rakyat." },
-        { id: "w_demak", x: 256, y: 192, label: "Demak", emoji: "🎭", era: "Sunan Kalijaga", story: "Sunan Kalijaga dikenal berdakwah di wilayah Demak dan sekitarnya melalui kesenian wayang kulit, tembang, dan pembangunan Masjid Agung Demak.", value: "Hikmah: Sampaikan kebaikan dengan cara yang ramah dan kreatif." },
-        { id: "w_kudus", x: 318, y: 162, label: "Kudus", emoji: "🗼", era: "Sunan Kudus", story: "Sunan Kudus membangun Menara Kudus yang memadukan arsitektur Islam dan budaya lokal. Beliau sangat menjaga toleransi antarwarga.", value: "Hikmah: Hormati perbedaan agar tercipta kerukunan." },
-        { id: "w_gresik", x: 432, y: 175, label: "Gresik", emoji: "🌿", era: "Sunan Gresik", story: "Maulana Malik Ibrahim (Sunan Gresik) adalah pelopor awal dakwah Islam di Jawa Timur. Beliau dikenal ramah, membantu pertanian, dan mengobati warga yang sakit.", value: "Hikmah: Ilmu dan kebaikan harus bermanfaat bagi sesama." },
-        { id: "w_ampel", x: 486, y: 224, label: "Surabaya (Ampel)", emoji: "📚", era: "Sunan Ampel", story: "Sunan Ampel (Raden Rahmat) mendirikan Pesantren Ampel Denta di Surabaya dan mengajarkan 'Moh Limo' agar masyarakat menjauhi kebiasaan buruk.", value: "Hikmah: Menjaga akhlak mulia dimulai dari kebiasaan sehari-hari." },
+        { id: "j_banten", x: 112, y: 175, label: "Banten", emoji: "👑", era: "Maulana Hasanuddin", story: "Sunan Gunung Jati memperluas dakwah hingga ke Banten. Putranya, Maulana Hasanuddin, kemudian menjadi sultan pertama yang memimpin Banten dengan adil.", value: "Hikmah: Mendidik generasi muda agar siap meneruskan kebaikan." },
+        { id: "j_jayakarta", x: 205, y: 190, label: "Jayakarta", emoji: "🛡️", era: "1527 M", story: "Dahulu bernama Sunda Kelapa. Atas arahan Sunan Gunung Jati dan bantuan Demak, Fatahillah membebaskan pelabuhan ini dari Portugis lalu menamainya Jayakarta.", value: "Hikmah: Persatuan membuat bangsa kuat menjaga kemerdekaan." },
+        { id: "j_pakungwati", x: 382, y: 215, label: "Keraton Pakungwati", emoji: "🏛️", era: "Pusat Pemerintahan", story: "Di Keraton Pakungwati Cirebon, Sunan Gunung Jati berperan sebagai sultan yang membangun jalan, memajukan perdagangan, serta mensejahterakan rakyat.", value: "Hikmah: Pemimpin sejati selalu mendahulukan kepentingan rakyat." },
+        { id: "j_masjid", x: 446, y: 256, label: "Sang Cipta Rasa", emoji: "🕌", era: "Masjid Agung", story: "Masjid Agung Sang Cipta Rasa dibangun secara gotong royong bersama para wali. Di sinilah masyarakat berkumpul untuk salat, mengaji, dan belajar agama.", value: "Hikmah: Menjaga masjid adalah wujud cinta kepada ilmu dan ibadah." },
+        { id: "j_astana", x: 492, y: 162, label: "Astana Gunung Jati", emoji: "🌙", era: "Wafat 1568 M", story: "Setelah berdakwah panjang dan meninggalkan wasiat 'Ingsun titip tajug lan fakir miskin', Sunan Gunung Jati wafat tahun 1568 M dan dimakamkan di Astana Gunung Jati.", value: "Hikmah: Nama harum dikenang dari amal baik yang kita tinggalkan." },
       ],
     },
   };
@@ -165,13 +165,11 @@
   let state = loadState();
   let audioCtx = null;
 
-  // Timeline runtime state
   let currentTimelineIdx = 0;
   let tlPlaced = [null, null, null, null, null];
   let tlPool = [];
   let tlSelectedCardId = null;
 
-  // Match runtime state
   let currentMatchIdx = 0;
   let matchSelectedLeft = null;
   let matchSelectedRight = null;
@@ -180,7 +178,6 @@
   let matchSeconds = 0;
   let matchTimerRef = null;
 
-  // Quiz runtime state
   let quizTopic = "semua";
   let quizMode = "timed";
   let quizQuestions = [];
@@ -194,8 +191,7 @@
   let fiftyLeft = 1;
   let hintLeft = 2;
 
-  // Map runtime state
-  let currentMapKey = "hijrah";
+  let currentMapKey = "ilmu";
 
   const $ = (id) => document.getElementById(id);
 
@@ -221,7 +217,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // ignore quota errors
+      // ignore storage errors
     }
   }
 
@@ -398,8 +394,7 @@
       quiz: "viewQuiz",
       map: "viewMap",
     };
-    const target = $(map[name] || "viewHome");
-    target.classList.add("active");
+    $(map[name] || "viewHome").classList.add("active");
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (name === "timeline") initTimeline(currentTimelineIdx);
     if (name === "match") initMatch(currentMatchIdx);
@@ -415,8 +410,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `tab-btn${i === currentTimelineIdx ? " active" : ""}`;
-      const doneMark = state.timelineDone[stage.id] ? " ✅" : "";
-      btn.textContent = stage.label + doneMark;
+      btn.textContent = stage.label + (state.timelineDone[stage.id] ? " ✅" : "");
       btn.addEventListener("click", () => {
         playSound("click");
         initTimeline(i);
@@ -442,17 +436,14 @@
     const fromSlotIdx = tlPlaced.findIndex((c) => c && c.id === cardId);
     let card = null;
 
-    if (fromPoolIdx !== -1) {
-      card = tlPool.splice(fromPoolIdx, 1)[0];
-    } else if (fromSlotIdx !== -1) {
+    if (fromPoolIdx !== -1) card = tlPool.splice(fromPoolIdx, 1)[0];
+    else if (fromSlotIdx !== -1) {
       card = tlPlaced[fromSlotIdx];
       tlPlaced[fromSlotIdx] = null;
     }
     if (!card) return;
 
-    if (tlPlaced[slotIndex]) {
-      tlPool.push(tlPlaced[slotIndex]);
-    }
+    if (tlPlaced[slotIndex]) tlPool.push(tlPlaced[slotIndex]);
     tlPlaced[slotIndex] = card;
     tlSelectedCardId = null;
     playSound("click");
@@ -497,9 +488,7 @@
         slot.appendChild(t);
         slot.appendChild(h);
         slot.draggable = true;
-        slot.addEventListener("dragstart", (e) => {
-          e.dataTransfer.setData("text/plain", card.id);
-        });
+        slot.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", card.id));
       } else {
         const empty = document.createElement("div");
         empty.className = "slot-empty-text";
@@ -519,11 +508,8 @@
         if (id) placeCardInSlot(id, i);
       });
       slot.addEventListener("click", () => {
-        if (tlSelectedCardId) {
-          placeCardInSlot(tlSelectedCardId, i);
-        } else if (card) {
-          returnSlotToPool(i);
-        }
+        if (tlSelectedCardId) placeCardInSlot(tlSelectedCardId, i);
+        else if (card) returnSlotToPool(i);
       });
 
       slotsEl.appendChild(slot);
@@ -544,13 +530,10 @@
       btn.className = `event-card${tlSelectedCardId === card.id ? " selected" : ""}`;
       btn.draggable = true;
       btn.innerHTML = `<strong>${card.title}</strong><small>${card.hint}</small>`;
-      btn.addEventListener("dragstart", (e) => {
-        e.dataTransfer.setData("text/plain", card.id);
-      });
+      btn.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", card.id));
       btn.addEventListener("click", () => {
         playSound("click");
         if (tlSelectedCardId === card.id) {
-          // auto-place into first empty slot for quick play
           const firstEmpty = tlPlaced.findIndex((x) => x === null);
           if (firstEmpty !== -1) placeCardInSlot(card.id, firstEmpty);
           else tlSelectedCardId = null;
@@ -644,15 +627,12 @@
     $("matchResult").classList.add("hidden");
     renderMatchTabs();
 
-    const leftOrder = shuffle(set.pairs);
-    const rightOrder = shuffle(set.pairs);
-
     const leftEl = $("matchLeft");
     const rightEl = $("matchRight");
     leftEl.innerHTML = "";
     rightEl.innerHTML = "";
 
-    leftOrder.forEach((p) => {
+    shuffle(set.pairs).forEach((p) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "match-card";
@@ -662,7 +642,7 @@
       leftEl.appendChild(btn);
     });
 
-    rightOrder.forEach((p) => {
+    shuffle(set.pairs).forEach((p) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "match-card";
@@ -751,8 +731,7 @@
   function startQuiz() {
     playSound("click");
     const pool = quizTopic === "semua" ? QUIZ_BANK : QUIZ_BANK.filter((q) => q.topic === quizTopic);
-    const chosen = shuffle(pool).slice(0, Math.min(10, pool.length));
-    quizQuestions = chosen;
+    quizQuestions = shuffle(pool).slice(0, Math.min(10, pool.length));
     quizIdx = 0;
     quizScore = 0;
     quizStreak = 0;
@@ -895,10 +874,10 @@
     const trophy = finalScore >= 80 ? "🏆" : finalScore >= 60 ? "🌟" : "💪";
     const msg =
       finalScore >= 80
-        ? "MasyaAllah, pengetahuan SKI kamu hebat sekali!"
+        ? "MasyaAllah, kamu menguasai kisah Sunan Gunung Jati!"
         : finalScore >= 60
         ? "Bagus! Sedikit lagi bisa meraih Bintang Kuis!"
-        : "Tetap semangat belajar sejarah Islam, coba lagi yuk!";
+        : "Tetap semangat belajar kisah Sunan Gunung Jati, coba lagi yuk!";
 
     const summary = $("quizSummary");
     summary.classList.remove("hidden");
@@ -923,7 +902,7 @@
     });
 
     playSound("win");
-    addXP(30 + quizCorrectCount * 8, `Menyelesaikan Kuis Cerdas SKI`);
+    addXP(30 + quizCorrectCount * 8, "Menyelesaikan Kuis Sunan Gunung Jati");
   }
 
   /* ================= MAP ================= */
@@ -941,54 +920,56 @@
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("viewBox", "0 0 600 400");
 
-    // Background water / land
     const bgRect = document.createElementNS(svgNS, "rect");
     bgRect.setAttribute("width", "600");
     bgRect.setAttribute("height", "400");
-    bgRect.setAttribute("fill", mapKey === "hijrah" ? "#b7dce7" : "#9ed2e3");
+    bgRect.setAttribute("fill", mapKey === "ilmu" ? "#a9d6e5" : "#9ed2e3");
     svg.appendChild(bgRect);
 
-    // Stylized landmass
-    const land = document.createElementNS(svgNS, "path");
-    if (mapKey === "hijrah") {
-      land.setAttribute("d", "M0,0 L215,0 L265,180 L235,400 L0,400 Z");
-      land.setAttribute("fill", "#eed7a7");
-      svg.appendChild(land);
+    if (mapKey === "ilmu") {
+      // Stylized Africa/Arabia on left, Java on right
+      const west = document.createElementNS(svgNS, "path");
+      west.setAttribute("d", "M0,90 L130,85 L235,160 L220,310 L0,330 Z");
+      west.setAttribute("fill", data.bg);
+      west.setAttribute("stroke", "#d3b57c");
+      west.setAttribute("stroke-width", "3");
+      svg.appendChild(west);
 
-      const arab = document.createElementNS(svgNS, "path");
-      arab.setAttribute("d", "M280,0 L600,0 L600,400 L300,400 L250,240 L270,90 Z");
-      arab.setAttribute("fill", data.bg);
-      svg.appendChild(arab);
+      const java = document.createElementNS(svgNS, "path");
+      java.setAttribute("d", "M355,215 Q420,175 510,205 Q575,245 565,295 Q490,320 390,295 Q340,265 355,215 Z");
+      java.setAttribute("fill", "#cfe8bc");
+      java.setAttribute("stroke", "#8eb87b");
+      java.setAttribute("stroke-width", "3");
+      svg.appendChild(java);
 
-      // Route dashed line
       const route = document.createElementNS(svgNS, "path");
-      route.setAttribute("d", "M350,270 Q340,320 322,336 Q268,260 295,120");
+      route.setAttribute("d", "M96,185 Q140,180 186,215 Q260,265 325,255 Q410,305 472,280 Q445,220 405,195");
       route.setAttribute("fill", "none");
       route.setAttribute("stroke", "#0f6b56");
       route.setAttribute("stroke-width", "3.5");
       route.setAttribute("stroke-dasharray", "8 6");
       svg.appendChild(route);
 
-      const seaLbl = document.createElementNS(svgNS, "text");
-      seaLbl.setAttribute("x", "225");
-      seaLbl.setAttribute("y", "265");
-      seaLbl.setAttribute("fill", "#357087");
-      seaLbl.setAttribute("font-size", "13");
-      seaLbl.setAttribute("font-weight", "700");
-      seaLbl.setAttribute("transform", "rotate(-75 225 265)");
-      seaLbl.textContent = "Laut Merah";
-      svg.appendChild(seaLbl);
+      const lbl = document.createElementNS(svgNS, "text");
+      lbl.setAttribute("x", "285");
+      lbl.setAttribute("y", "110");
+      lbl.setAttribute("fill", "#2c6d82");
+      lbl.setAttribute("font-size", "14");
+      lbl.setAttribute("font-weight", "700");
+      lbl.textContent = "Samudra Hindia";
+      svg.appendChild(lbl);
     } else {
-      const java = document.createElementNS(svgNS, "path");
-      java.setAttribute("d", "M30,225 Q110,170 230,176 Q340,140 465,168 Q545,190 578,242 Q550,285 450,275 Q330,285 215,268 Q95,280 30,245 Z");
-      java.setAttribute("fill", data.bg);
-      java.setAttribute("stroke", "#8eb87b");
-      java.setAttribute("stroke-width", "3");
-      svg.appendChild(java);
+      // Stylized West Java coastline
+      const jabar = document.createElementNS(svgNS, "path");
+      jabar.setAttribute("d", "M45,215 Q95,145 190,172 Q295,190 395,155 Q505,130 570,210 Q560,315 435,320 Q275,335 125,300 Q35,280 45,215 Z");
+      jabar.setAttribute("fill", data.bg);
+      jabar.setAttribute("stroke", "#8eb87b");
+      jabar.setAttribute("stroke-width", "3");
+      svg.appendChild(jabar);
 
       const sea = document.createElementNS(svgNS, "text");
-      sea.setAttribute("x", "260");
-      sea.setAttribute("y", "105");
+      sea.setAttribute("x", "245");
+      sea.setAttribute("y", "95");
       sea.setAttribute("fill", "#2c6d82");
       sea.setAttribute("font-size", "15");
       sea.setAttribute("font-weight", "700");
@@ -996,7 +977,7 @@
       svg.appendChild(sea);
 
       const route = document.createElementNS(svgNS, "path");
-      route.setAttribute("d", "M486,224 Q462,190 432,175 Q375,155 318,162 Q280,178 256,192 Q195,205 132,215");
+      route.setAttribute("d", "M492,162 Q435,190 382,215 Q420,248 446,256 M382,215 Q295,195 205,190 Q155,175 112,175");
       route.setAttribute("fill", "none");
       route.setAttribute("stroke", "#0f6b56");
       route.setAttribute("stroke-width", "3.5");
@@ -1004,7 +985,6 @@
       svg.appendChild(route);
     }
 
-    // Pins
     data.pins.forEach((pin) => {
       const visited = Boolean(state.mapVisited[pin.id]);
       const g = document.createElementNS(svgNS, "g");
@@ -1036,14 +1016,14 @@
       ico.textContent = pin.emoji;
       g.appendChild(ico);
 
+      const w = Math.max(70, pin.label.length * 6.8 + 16);
       const lblBg = document.createElementNS(svgNS, "rect");
-      const w = Math.max(66, pin.label.length * 7.5 + 14);
       lblBg.setAttribute("x", String(pin.x - w / 2));
       lblBg.setAttribute("y", String(pin.y + 21));
       lblBg.setAttribute("width", String(w));
       lblBg.setAttribute("height", "22");
       lblBg.setAttribute("rx", "11");
-      lblBg.setAttribute("fill", "rgba(23, 52, 89, 0.88)");
+      lblBg.setAttribute("fill", "rgba(23, 52, 89, 0.9)");
       g.appendChild(lblBg);
 
       const lbl = document.createElementNS(svgNS, "text");
@@ -1051,7 +1031,7 @@
       lbl.setAttribute("y", String(pin.y + 36));
       lbl.setAttribute("text-anchor", "middle");
       lbl.setAttribute("fill", "#ffffff");
-      lbl.setAttribute("font-size", "11.5");
+      lbl.setAttribute("font-size", "11");
       lbl.setAttribute("font-weight", "700");
       lbl.textContent = pin.label;
       g.appendChild(lbl);
@@ -1073,8 +1053,7 @@
       addXP(20, `Menjelajahi ${pin.label}`);
       renderMap(currentMapKey);
     }
-    const panel = $("mapStoryPanel");
-    panel.innerHTML = `
+    $("mapStoryPanel").innerHTML = `
       <div class="story-card-head">
         <div class="story-emoji">${pin.emoji}</div>
         <div>
@@ -1180,7 +1159,6 @@
       }
     });
 
-    // Timeline controls
     $("btnTimelineHint").addEventListener("click", giveTimelineHint);
     $("btnTimelineReset").addEventListener("click", () => {
       playSound("click");
@@ -1188,13 +1166,11 @@
     });
     $("btnTimelineCheck").addEventListener("click", checkTimeline);
 
-    // Match controls
     $("btnMatchReset").addEventListener("click", () => {
       playSound("click");
       initMatch(currentMatchIdx);
     });
 
-    // Quiz controls
     document.querySelectorAll("#quizTopicGroup .pill-choice").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#quizTopicGroup .pill-choice").forEach((b) => b.classList.remove("selected"));
@@ -1224,7 +1200,6 @@
       }
     });
 
-    // Map tabs
     document.querySelectorAll("[data-map]").forEach((btn) => {
       btn.addEventListener("click", () => {
         playSound("click");
